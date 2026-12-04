@@ -59,10 +59,14 @@ programmes, ...).
 
 ## 2. What I had to learn or research
 
+- I didn't know embedding models truncate input. I only noticed because I counted tokens per chunk and 
+  found three chunks over bge-small's 512-token limit, which led me to embed each section separately.
 - How retrieval-augmented generation fits together, and why retrieval quality has to be measured
   separately from answer quality (hit@k, MRR).
 - Embedding-model details that matter in practice: query instructions for BGE, normalisation so that
   dot product = cosine, and the 512-token input limit (checked with the model's tokenizer).
+- `temperature = 0` isn't fully deterministic: Even at `temperature = 0`, repeated runs produced slight 
+  variations and occasionally dropped citations due to backend inference non-determinism (such as GPU batching and MoE routing). Adding a one-shot format example to the prompt stabilized the output and ensured consistent citations across all runs.
 - Reading the structure of a real government web page (finding the content container and the
   heading levels from inline styles) instead of using generic HTML-to-text.
 - Framing chunking as an optimisation problem and solving it with dynamic programming.

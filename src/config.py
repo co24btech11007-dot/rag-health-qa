@@ -16,13 +16,21 @@ EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 # Retrieval
-TOP_K = 4
+# 5 rather than 4: list-style questions ("the four pillars") need several chunks; the
+# Pillar 3 chunk ranked 5th for that question. 5 chunks are still only ~1,500 words.
+TOP_K = 5
 # If even the best chunk scores below this cosine similarity, the question is treated
 # as not covered by the document and the LLM is not called. Tuned with
 # scripts/eval_retrieval.py: clearly off-topic questions top out at ~0.56, the
 # weakest in-scope question scores ~0.60. Near-domain questions (e.g. "US
 # healthcare") score higher and are left to the grounded prompt to refuse.
 MIN_SCORE = 0.57
+
+# Generation (values can be overridden in .env)
+ENV_FILE = ROOT / ".env"
+# gemini-2.5-flash is closed to new API users; 3.5-flash-lite is fast (~3 s) and free-tier.
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+TEMPERATURE = 0.0  # deterministic, no creative rewording of facts
 
 SOURCE_URL = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269699&reg=48&lang=2"
 

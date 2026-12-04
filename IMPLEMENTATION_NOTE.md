@@ -65,8 +65,10 @@ programmes, ...).
   separately from answer quality (hit@k, MRR).
 - Embedding-model details that matter in practice: query instructions for BGE, normalisation so that
   dot product = cosine, and the 512-token input limit (checked with the model's tokenizer).
-- `temperature = 0` isn't fully deterministic: Even at `temperature = 0`, repeated runs produced slight 
-  variations and occasionally dropped citations due to backend inference non-determinism (such as GPU batching and MoE routing). Adding a one-shot format example to the prompt stabilized the output and ensured consistent citations across all runs.
+- `temperature = 0` isn't fully deterministic: repeated runs of the same question gave slightly
+  different answers, and one in three dropped its citations. I read that this is likely due to
+  non-determinism in how the model is served (e.g. batching). Adding a one-shot format example to
+  the prompt fixed the citations (12/12 runs).
 - Reading the structure of a real government web page (finding the content container and the
   heading levels from inline styles) instead of using generic HTML-to-text.
 - Framing chunking as an optimisation problem and solving it with dynamic programming.

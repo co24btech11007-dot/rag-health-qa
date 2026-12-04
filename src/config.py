@@ -7,6 +7,13 @@ RAW_HTML = DATA_DIR / "raw" / "pib_2269699.html"
 DOC_TXT = DATA_DIR / "processed" / "document.txt"
 CHUNKS_JSON = DATA_DIR / "processed" / "chunks.json"
 EMBEDDINGS_NPY = DATA_DIR / "index" / "embeddings.npy"
+VECTOR_IDS_NPY = DATA_DIR / "index" / "vector_chunk_ids.npy"
+INDEX_META_JSON = DATA_DIR / "index" / "index_meta.json"
+
+# Embedding model: small (33M params, 384-dim), runs on CPU, strong on retrieval benchmarks.
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+# BGE models expect this instruction in front of *queries* (not passages) for retrieval.
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 SOURCE_URL = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269699&reg=48&lang=2"
 

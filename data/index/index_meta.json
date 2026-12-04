@@ -1,0 +1,7 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "n_chunks": 20,
+  "n_vectors": 38,
+  "dim": 384,
+  "chunks_sha256": "17622051a2a239c7e07fa214f55db2d36d2ddf32f3eb80b45bf1efdbc5fe5101"
+}

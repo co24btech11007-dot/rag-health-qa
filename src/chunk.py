@@ -96,7 +96,10 @@ def build_chunks(sections: list[dict]) -> list[dict]:
     flat = [part for s in sections for part in _split_oversized(s)]
     chunks = []
     for idx, group in enumerate(segment(flat)):
-        body = "\n\n".join(f"## {s['title']}\n" + "\n".join(s["paragraphs"]) for s in group)
+        # Keep each section's text separately too: embed.py embeds them one by one
+        # so that no part of a chunk is lost to the embedding model's token limit.
+        parts = [{"title": s["title"], "text": "\n".join(s["paragraphs"])} for s in group]
+        body = "\n\n".join(f"## {p['title']}\n{p['text']}" for p in parts)
         titles = [s["title"] for s in group]
         parent = group[0]["parent"]
         # Display title: breadcrumb of the top-level topic plus the sections in the chunk
@@ -108,6 +111,7 @@ def build_chunks(sections: list[dict]) -> list[dict]:
             "parent": parent,
             "text": body,
             "word_count": _words(body),
+            "parts": parts,
         })
     return chunks
 

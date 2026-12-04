@@ -32,7 +32,7 @@ CLI + Streamlit. No LangChain and no vector database: every step is short, plain
 ## Setup and run
 
 ```bash
-git clone <this-repo> && cd rag-health-qa
+git clone https://github.com/co24btech11007-dot/rag-health-qa.git && cd rag-health-qa
 python -m venv .venv
 # Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

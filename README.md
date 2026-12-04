@@ -1,5 +1,7 @@
 # RAG Q&A Assistant: India's Health Transformation
 
+**GitHub repository:** https://github.com/co24btech11007-dot/rag-health-qa
+
 Ask questions about India's health sector and get short answers that are **grounded in a single
 source**: the Press Information Bureau backgrounder
 [*India's Health Transformation*](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269699&reg=48&lang=2).

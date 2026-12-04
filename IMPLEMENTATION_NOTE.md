@@ -1,5 +1,7 @@
 # Implementation Note: RAG Q&A on "India's Health Transformation"
 
+**GitHub repository:** https://github.com/co24btech11007-dot/rag-health-qa
+
 ## 1. Choices
 
 ### Embedding model: `BAAI/bge-small-en-v1.5`

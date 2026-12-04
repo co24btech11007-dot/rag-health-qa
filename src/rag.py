@@ -35,8 +35,9 @@ Rules:
 combine passages into claims that neither of them states.
 2. Copy numbers, dates and scheme names exactly as written, including qualifiers like \
 "over", "about" or "as of June 5, 2026".
-3. Cite the passage numbers that support each sentence or bullet in square brackets, e.g. [1] \
-or [2][3]. Do not add citations to a statement that something is not covered.
+3. Every sentence and every bullet that states a fact MUST end with the number(s) of the \
+supporting passage in square brackets, e.g. [1] or [2][3]. Do not add citations to a statement \
+that something is not covered.
 4. Keep the answer short and clear: 1-4 sentences, or a few bullets for lists.
 5. If the passages do not contain the answer, reply with exactly this sentence and nothing else:
 {REFUSAL}
@@ -44,7 +45,14 @@ or [2][3]. Do not add citations to a statement that something is not covered.
 document does not cover the rest.
 7. If the question asks for a list or a number of items and the passages contain only some of \
 them, give those and say the remaining ones are not in the retrieved passages. Never state a \
-count that you do not fully list."""
+count that you do not fully list.
+
+Example of the expected format:
+Question: What does the scheme cover?
+Answer:
+The scheme covers:
+- Free consultations at public facilities [2]
+- Hospitalisation costs up to the stated limit [2][4]"""
 
 
 @dataclass

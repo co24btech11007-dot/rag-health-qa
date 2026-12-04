@@ -31,6 +31,11 @@ class SearchResult:
     def title(self) -> str:
         return self.chunk["title"]
 
+    @property
+    def matched_text(self) -> str:
+        """Body text of the best-matching section (for snippets in the UI)."""
+        return next(p["text"] for p in self.chunk["parts"] if p["title"] == self.matched_section)
+
 
 class Retriever:
     """Loads chunks + vectors once; `search` is then a single matrix-vector product."""

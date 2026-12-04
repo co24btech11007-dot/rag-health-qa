@@ -59,8 +59,6 @@ programmes, ...).
 
 ## 2. What I had to learn or research
 
-> *Edit this section in your own words; it should describe your own experience.*
-
 - How retrieval-augmented generation fits together, and why retrieval quality has to be measured
   separately from answer quality (hit@k, MRR).
 - Embedding-model details that matter in practice: query instructions for BGE, normalisation so that
